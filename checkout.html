@@ -5,63 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout — SBGGEKRI20 COOP</title>
 <style>
-  :root { --gold:#c9a227; --ink:#141414; --paper:#faf7f0; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }
-  header { background:var(--ink); color:#fff; text-align:center; padding:42px 18px 30px; }
-  header h1 { font-size:2rem; letter-spacing:2px; color:var(--gold); }
-  header p { margin-top:8px; font-size:1rem; opacity:.9; }
-  .values { margin-top:12px; font-style:italic; color:var(--gold); }
-  main { max-width:720px; margin:0 auto; padding:28px 16px 10px; text-align:center; }
-  h2 { font-size:1.4rem; margin-bottom:10px; }
-  p { line-height:1.7; margin-bottom:12px; }
-  .item { background:#fff; border:1px solid #e4dcc8; border-top:3px solid var(--gold);
-          padding:14px; margin:18px auto; max-width:480px; display:none; }
-  .item strong { color:#7a5c00; }
-  .order { display:block; margin:26px auto 6px; max-width:420px; background:#1faa55; color:#fff;
-           text-align:center; text-decoration:none; font-size:1.15rem; padding:15px 20px; border-radius:6px; }
-  .order:hover { background:#178a44; }
-  .back { display:inline-block; margin-top:16px; color:#7a5c00; }
-  .info { margin:22px 0 8px; line-height:1.7; font-size:1rem; }
-  footer { text-align:center; padding:18px 12px 30px; font-size:.9rem; opacity:.75; }
+:root { --gold:#c9a227; --ink:#141414; --paper:#faf7f0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }
+header { background:var(--ink); color:#fff; text-align:center; padding:42px 18px 30px; }
+header h1 { font-size:2rem; letter-spacing:2px; color:var(--gold); }
+header p { margin-top:8px; font-size:1rem; opacity:.9; }
+.values { margin-top:12px; font-style:italic; color:var(--gold); }
+main { max-width:720px; margin:0 auto; padding:28px 16px 10px; text-align:center; }
+h2 { font-size:1.4rem; margin-bottom:10px; }
+p { line-height:1.7; margin-bottom:12px; }
+.item { background:#fff; border:1px solid #e4dcc8; border-top:3px solid var(--gold);
+  padding:14px; margin:18px auto; max-width:480px; display:none; }
+.item strong { color:#7a5c00; }
+.item ul { list-style:none; text-align:left; margin:6px 0 10px; }
+.item li { line-height:1.6; padding:4px 0; border-bottom:1px solid #f0ead8; }
+.item li:last-child { border-bottom:none; }
+.item .total { font-weight:bold; }
+.order { display:block; margin:26px auto 6px; max-width:420px; background:#1faa55; color:#fff;
+  text-align:center; text-decoration:none; font-size:1.15rem; padding:15px 20px; border-radius:6px; }
+.order:hover { background:#178a44; }
+.back { display:inline-block; margin-top:16px; color:#7a5c00; }
+.info { margin:22px 0 8px; line-height:1.7; font-size:1rem; }
+footer { text-align:center; padding:18px 12px 30px; font-size:.9rem; opacity:.75; }
 </style>
 </head>
 <body>
 <header>
-  <h1>SBGGEKRI20 COOP</h1>
-  <p>Fragrance oils — West Haverstraw, New York</p>
-  <p class="values">Jistis. Transparans. Respè. Disiplin.</p>
+<h1>SBGGEKRI20 COOP</h1>
+<p>Fragrance oils — West Haverstraw, New York</p>
+<p class="values">Jistis. Transparans. Respè. Disiplin.</p>
 </header>
 <main>
-  <h2>Checkout</h2>
-  <p>Thank you for shopping with SBGGEKRI20 COOP. Our checkout is personal:
-  tap the WhatsApp button below and send us the name of the product you want.
-  We confirm your order, the price, and delivery with you directly.</p>
-  <div class="item" id="itemBox">
-    <p>Your selected item code: <strong id="itemCode"></strong></p>
-    <p>Mention this code in your WhatsApp message and we will pull up your item.</p>
-  </div>
-  <p>Prices are for the product only. Shipping and tax not included.<br>
-  Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
-  <a class="order" href="https://wa.me/message/JW642JYPC4P2L1">Complete your order on WhatsApp</a>
-  <a class="back" href="index.html">← Back to the shop</a>
-  <div class="info">
-    <p>Open Monday–Saturday, 9am–6pm ET · Sunday closed</p>
-    <p>32 Benson St, West Haverstraw, NY 10993</p>
-  </div>
+<h2>Checkout</h2>
+<p>Thank you for shopping with SBGGEKRI20 COOP. Our checkout is personal:
+tap the WhatsApp button below and send us the name of the product you want.
+We confirm your order, the price, and delivery with you directly.</p>
+<div class="item" id="itemBox">
+<p>Your order:</p>
+<ul id="itemList"></ul>
+<p class="total" id="itemTotal"></p>
+<p id="itemCoupon"></p>
+<p>Mention the items above in your WhatsApp message and we will pull up your order.</p>
+</div>
+<p>Prices are for the product only. Shipping and tax not included.<br>
+Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
+<a class="order" href="https://wa.me/message/JW642JYPC4P2L1">Complete your order on WhatsApp</a>
+<a class="back" href="index.html">← Back to the shop</a>
+<div class="info">
+<p>Open Monday–Saturday, 9am–6pm ET · Sunday closed</p>
+<p>32 Benson St, West Haverstraw, NY 10993</p>
+</div>
 </main>
 <footer>© SBGGEKRI20 COOP</footer>
 <script>
-  // Reads the product / coupon parameters Meta sends (e.g. ?products=ABCD&coupon=EFG)
-  // and shows the selected item code so the customer can quote it on WhatsApp.
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    var product = params.get('products') || params.get('product') || params.get('product_id');
-    if (product) {
-      document.getElementById('itemCode').textContent = product;
-      document.getElementById('itemBox').style.display = 'block';
+// Reads the product / coupon parameters Meta sends (e.g. ?products=ABCD:1,EFGH:2&coupon=CODE)
+// and shows the product names, quantities and subtotal so the customer can
+// confirm the order on WhatsApp.
+(function () {
+  // Catalog: Meta content ID -> product name and price (SBGGEKRI20 COOP catalog).
+  var CATALOG = {
+    '9x64pnyj1u': { name: 'Miss Dior Oil — Have a Scent Collection', price: 4.99 },
+    '4sbenmls4g': { name: 'Aventus Oil — Have a Scent Collection', price: 4.99 },
+    'r6ujb5rs60': { name: 'Eros Oil — Have a Scent Collection', price: 4.99 },
+    'lv7sstfar4': { name: 'Invictus Oil — Have a Scent Collection', price: 5.00 }
+  };
+  function money(n) { return '$' + n.toFixed(2); }
+  var params = new URLSearchParams(window.location.search);
+  var product = params.get('products') || params.get('product') || params.get('product_id');
+  if (!product) { return; }
+  var list = document.getElementById('itemList');
+  var subtotal = 0;
+  var count = 0;
+  product.split(',').forEach(function (entry) {
+    if (!entry) { return; }
+    var parts = entry.split(':');
+    var id = decodeURIComponent(parts[0]);
+    var qty = parseInt(parts[1] || '1', 10) || 1;
+    var item = CATALOG[id];
+    var li = document.createElement('li');
+    if (item) {
+      li.textContent = item.name + ' × ' + qty + ' — ' + money(item.price * qty);
+      subtotal += item.price * qty;
+    } else {
+      li.textContent = 'Item code ' + id + ' × ' + qty;
     }
-  })();
+    list.appendChild(li);
+    count += qty;
+  });
+  document.getElementById('itemTotal').textContent = 'Subtotal (' + count + (count === 1 ? ' item' : ' items') + '): ' + money(subtotal);
+  var coupon = params.get('coupon');
+  if (coupon) {
+    document.getElementById('itemCoupon').textContent = 'Coupon applied: ' + coupon;
+  }
+  document.getElementById('itemBox').style.display = 'block';
+})();
 </script>
 </body>
 </html>
