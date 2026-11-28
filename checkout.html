@@ -44,11 +44,23 @@ We confirm your order, the price, and delivery with you directly.</p>
 <div class="item" id="itemBox">
 <p>Your order:</p>
 <ul id="itemList"></ul>
+<p id="itemSubtotal"></p>
+<p id="itemTax"></p>
+<p>Shipping:
+<select id="shipSelect">
+  <option value="0">Pickup at the shop — $0.00</option>
+  <option value="7.33">Mail — Zone 1 — $7.33</option>
+  <option value="7.34">Mail — Zone 2 (NY metro) — $7.34</option>
+  <option value="8.62">Mail — Zone 7 (Florida) — $8.62</option>
+  <option value="8.95">Mail — Zone 8 (California) — $8.95</option>
+</select></p>
+<p id="itemShipping"></p>
 <p class="total" id="itemTotal"></p>
 <p id="itemCoupon"></p>
 <p>Mention the items above in your WhatsApp message and we will pull up your order.</p>
 </div>
-<p>Prices are for the product only. Shipping and tax not included.<br>
+<p>Prices are for the product only — the summary above adds tax (8.375%)
+and shipping, so the TOTAL is your full total, calculated in the open.<br>
 Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
 <a class="order" href="https://wa.me/message/JW642JYPC4P2L1">Complete your order on WhatsApp</a>
 <a class="back" href="index.html">← Back to the shop</a>
@@ -60,8 +72,12 @@ Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
 <footer>© SBGGEKRI20</footer>
 <script>
 // Reads the product / coupon parameters Meta sends (e.g. ?products=ABCD:1,EFGH:2&coupon=CODE)
-// and shows the product names, quantities and subtotal so the customer can
-// confirm the order on WhatsApp.
+// and shows the product names, quantities and the FULL calculated total —
+// items subtotal + tax (8.375%, Rockland County) + shipping — so the
+// customer sees everything before confirming the order on WhatsApp.
+// Shipping defaults to pickup ($0) and can be preset with a parameter:
+// ?shipping=zone2 (or zone1 / zone7 / zone8 / pickup, or a dollar amount).
+// All money math is done in integer cents so the breakdown always adds up.
 (function () {
   // Catalog: Meta content ID -> product name and price (SBGGEKRI20 catalog).
   var CATALOG = {
@@ -70,12 +86,16 @@ Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
     'r6ujb5rs60': { name: 'Eros Oil — Have a Scent Collection', price: 4.99 },
     'lv7sstfar4': { name: 'Invictus Oil — Have a Scent Collection', price: 5.00 }
   };
+  var TAX_RATE = 0.08375; // 8.375% — set by Georgy, Nov 27, 2026
+  // True USPS Ground Advantage zone costs, charged as-is, no markup.
+  var SHIP_OPTIONS = { pickup: 0, zone1: 7.33, zone2: 7.34, zone7: 8.62, zone8: 8.95 };
   function money(n) { return '$' + n.toFixed(2); }
+  function moneyCents(c) { return '$' + (c / 100).toFixed(2); }
   var params = new URLSearchParams(window.location.search);
   var product = params.get('products') || params.get('product') || params.get('product_id');
   if (!product) { return; }
   var list = document.getElementById('itemList');
-  var subtotal = 0;
+  var subtotalCents = 0;
   var count = 0;
   product.split(',').forEach(function (entry) {
     if (!entry) { return; }
@@ -86,14 +106,45 @@ Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
     var li = document.createElement('li');
     if (item) {
       li.textContent = item.name + ' × ' + qty + ' — ' + money(item.price * qty);
-      subtotal += item.price * qty;
+      subtotalCents += Math.round(item.price * 100) * qty;
     } else {
       li.textContent = 'Item code ' + id + ' × ' + qty;
     }
     list.appendChild(li);
     count += qty;
   });
-  document.getElementById('itemTotal').textContent = 'Subtotal (' + count + (count === 1 ? ' item' : ' items') + '): ' + money(subtotal);
+  var shipSelect = document.getElementById('shipSelect');
+  // Preset the shipping choice from the ?shipping= parameter when given.
+  var shipParam = (params.get('shipping') || '').toLowerCase();
+  if (shipParam) {
+    var wanted = null;
+    if (Object.prototype.hasOwnProperty.call(SHIP_OPTIONS, shipParam)) {
+      wanted = SHIP_OPTIONS[shipParam];
+    } else if (!isNaN(parseFloat(shipParam))) {
+      wanted = parseFloat(shipParam);
+    }
+    if (wanted !== null) {
+      for (var i = 0; i < shipSelect.options.length; i++) {
+        if (Math.abs(parseFloat(shipSelect.options[i].value) - wanted) < 0.001) {
+          shipSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  }
+  function renderTotals() {
+    // Tax rounds half-up to the nearest cent (Math.round on positive cents).
+    var taxCents = Math.round(subtotalCents * TAX_RATE);
+    var shippingCents = Math.round((parseFloat(shipSelect.value) || 0) * 100);
+    var totalCents = subtotalCents + taxCents + shippingCents;
+    document.getElementById('itemSubtotal').textContent =
+      'Items subtotal (' + count + (count === 1 ? ' item' : ' items') + '): ' + moneyCents(subtotalCents);
+    document.getElementById('itemTax').textContent = 'Tax (8.375%): ' + moneyCents(taxCents);
+    document.getElementById('itemShipping').textContent = 'Shipping: ' + moneyCents(shippingCents);
+    document.getElementById('itemTotal').textContent = 'TOTAL: ' + moneyCents(totalCents);
+  }
+  shipSelect.addEventListener('change', renderTotals);
+  renderTotals();
   var coupon = params.get('coupon');
   if (coupon) {
     document.getElementById('itemCoupon').textContent = 'Coupon applied: ' + coupon;
