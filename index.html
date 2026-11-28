@@ -1,531 +1,917 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SBGGEKRI20 — Fragrance Oils</title>
-<style>
-  :root { --gold:#c9a227; --ink:#141414; --paper:#faf7f0; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }
-  header { background:var(--ink); color:#fff; text-align:center; padding:42px 18px 30px; }
-  header h1 { font-size:2rem; letter-spacing:2px; color:var(--gold); }
-  header p { margin-top:8px; font-size:1rem; opacity:.9; }
-  .values { margin-top:12px; font-style:italic; color:var(--gold); }
-  main { max-width:960px; margin:0 auto; padding:28px 16px 10px; }
-  h2 { text-align:center; font-size:1.4rem; margin-bottom:6px; }
-  h2.section { margin-top:42px; }
-  .note { text-align:center; font-size:.95rem; margin-bottom:22px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
-  .card { background:#fff; border:1px solid #e4dcc8; border-top:3px solid var(--gold); padding:14px; text-align:center; }
-  .card img { width:100%; height:auto; display:block; margin-bottom:10px; }
-  .card h3 { font-size:1.05rem; margin-bottom:4px; }
-  .size { font-size:.9rem; opacity:.8; margin-bottom:4px; }
-  .price { font-size:1.2rem; font-weight:bold; color:#7a5c00; }
-  .order { display:block; margin:26px auto 6px; max-width:420px; background:#1faa55; color:#fff;
-           text-align:center; text-decoration:none; font-size:1.15rem; padding:15px 20px; border-radius:6px; }
-  .order:hover { background:#178a44; }
-  .info { text-align:center; margin:22px 0 8px; line-height:1.7; font-size:1rem; }
-  footer { text-align:center; padding:18px 12px 30px; font-size:.9rem; opacity:.75; }
-</style>
-</head>
-<body>
-<header>
-  <h1>SBGGEKRI20</h1>
-  <p>Fragrance oils — West Haverstraw, New York</p>
-  <p class="values">Jistis. Transparans. Respè. Disiplin.</p>
-</header>
-<main>
-  <h2>Featured — Have a Scent Collection</h2>
-  <p class="note">Prices are for the product only. Shipping and tax not included.</p>
-  <div class="grid">
-    <div class="card">
-      <img src="images/invictus_luxury_promo.jpg" alt="Invictus Oil 12ml roll-on">
-      <img src="images/invictus_angles.webp" alt="Invictus Oil — front, back and angle views">
-      <h3>Invictus Oil — 12ml</h3>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/eros_luxury_promo.jpg" alt="Eros Oil 12ml roll-on">
-      <img src="images/eros_angles.webp" alt="Eros Oil — front, back and angle views">
-      <h3>Eros Oil — 12ml</h3>
-      <p class="price">$4.99</p>
-    </div>
-    <div class="card">
-      <img src="images/aventus_luxury_promo.jpg" alt="Aventus Oil 12ml roll-on">
-      <img src="images/aventus_angles.webp" alt="Aventus Oil — front, back and angle views">
-      <h3>Aventus Oil — 12ml</h3>
-      <p class="price">$4.99</p>
-    </div>
-    <div class="card">
-      <img src="images/missdior_luxury_promo.jpg" alt="Miss Dior Oil 12ml roll-on">
-      <img src="images/missdior_angles.webp" alt="Miss Dior Oil — front, back and angle views">
-      <h3>Miss Dior Oil — 12ml</h3>
-      <p class="price">$4.99</p>
-    </div>
-  </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>SBGGEKRI20 Shop</title>
+    <style>
+      :root {
+        --gold: #c9a227;
+        --gold-dark: #8a6d14;
+        --gold-soft: #f6ecd0;
+        --bg: #fbfbf9;
+        --surface: #ffffff;
+        --ink: #1c1a15;
+        --ink-soft: #5c574c;
+        --line: #e6e1d3;
+        --wa: #1faa55;
+        --shadow: 0 1px 3px rgba(28, 26, 21, 0.08), 0 6px 18px rgba(28, 26, 21, 0.06);
+        --drawer-shadow: -12px 0 40px rgba(28, 26, 21, 0.25);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --gold: #d9b23c;
+          --gold-dark: #e8c95e;
+          --gold-soft: #3a3216;
+          --bg: #141310;
+          --surface: #1e1c17;
+          --ink: #f2eee2;
+          --ink-soft: #b3ac9c;
+          --line: #37342a;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+          --drawer-shadow: -12px 0 40px rgba(0, 0, 0, 0.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
 
-  <h2 class="section">Soda And Energy Drinks</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/foco-coconut-juice_front.jpg" alt="FOCO Coconut Juice">
-      <h3>FOCO Coconut Juice</h3>
-      <p class="size">17.6 fl oz (520 mL)</p>
-      <p class="price">$2.00</p>
-    </div>
-    <div class="card">
-      <img src="images/xtrem-red_front.jpg" alt="X-TREM RED – High Caffeine Drink">
-      <h3>X-TREM RED – High Caffeine Drink</h3>
-      <p class="price">$2.50</p>
-    </div>
-    <div class="card">
-      <img src="images/rodosto-malt_front.jpg" alt="Rodosto Malt Energy Drink">
-      <h3>Rodosto Malt Energy Drink</h3>
-      <p class="size">16 fl oz (480 mL)</p>
-      <p class="price">$2.50</p>
-    </div>
-  </div>
+      /* ---------- Sticky top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--surface);
+        border-bottom: 2px solid var(--gold);
+        box-shadow: 0 2px 10px rgba(28, 26, 21, 0.07);
+      }
+      .topbar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 14px 12px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+      }
+      .brand .gold { color: var(--gold-dark); }
+      .brand-sub {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+      }
+      .cart-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #1c1a15;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: var(--shadow);
+      }
+      .cart-btn svg { width: 20px; height: 20px; flex: none; }
+      .cart-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: #1c1a15;
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+      .cart-btn.bump { animation: bump 0.3s ease; }
+      @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        .cart-btn.bump { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+      .search-wrap {
+        position: relative;
+        margin-top: 10px;
+      }
+      .search-wrap svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: var(--ink-soft);
+        pointer-events: none;
+      }
+      #search {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 44px 10px 42px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 1rem;
+      }
+      #search:focus {
+        outline: 2px solid var(--gold);
+        outline-offset: 0;
+        border-color: var(--gold);
+      }
+      #search::placeholder { color: var(--ink-soft); }
+      .search-clear {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 1.25rem;
+        line-height: 1;
+        display: none;
+      }
+      .search-clear.show { display: block; }
 
-  <h2 class="section">Eau De Parfum 100 ml / 3.4 fl oz</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/jean-rish-aqva-essence_front.jpg" alt="Jean Rish Aqva Essence Pour Homme">
-      <h3>Jean Rish Aqva Essence Pour Homme</h3>
-      <p class="size">3.4 oz / 100 mL</p>
-      <p class="price">$24.99</p>
-    </div>
-  </div>
+      /* ---------- Layout / sections ---------- */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8px 14px 40px;
+      }
+      section.family { margin-top: 30px; }
+      section.family:first-child { margin-top: 18px; }
+      .family-head {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .family-head h2 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+      .family-head .rule {
+        flex: 1;
+        height: 2px;
+        background: var(--gold);
+        opacity: 0.55;
+        border-radius: 2px;
+        align-self: center;
+      }
+      .family-note {
+        margin: 2px 0 12px;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+      @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } }
 
-  <h2 class="section">Adidas</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/adidas-get-ready_front.jpg" alt="Adidas Get Ready! For Him">
-      <h3>Adidas Get Ready! For Him</h3>
-      <p class="size">3.4 fl oz (100 ml)</p>
-      <p class="price">$17.99</p>
-    </div>
-    <div class="card">
-      <img src="images/adidas-ice-dive_front.jpg" alt="Adidas Ice Dive EDT for Men">
-      <h3>Adidas Ice Dive EDT for Men</h3>
-      <p class="size">3.3 oz / 100 mL</p>
-      <p class="price">$17.99</p>
-    </div>
-    <div class="card">
-      <img src="images/adidas-victory-league_front.jpg" alt="Adidas Victory League EDT for Men">
-      <h3>Adidas Victory League EDT for Men</h3>
-      <p class="size">3.3 oz / 100 mL</p>
-      <p class="price">$17.99</p>
-    </div>
-  </div>
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .card .photo {
+        aspect-ratio: 1 / 1;
+        background: var(--gold-soft);
+        overflow: hidden;
+      }
+      .card .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .card .photo.gone { display: none; }
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 12px 12px 14px;
+        flex: 1;
+      }
+      .card-name {
+        font-weight: 700;
+        font-size: 0.98rem;
+        line-height: 1.3;
+      }
+      .card-size {
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+        min-height: 1.2em;
+      }
+      .card-foot {
+        margin-top: auto;
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .card-price {
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+      .add-btn {
+        min-height: 44px;
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        background: var(--gold);
+        color: #1c1a15;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: background 0.15s ease;
+      }
+      .add-btn:active { transform: scale(0.98); }
+      .add-btn.added { background: var(--wa); color: #fff; }
 
-  <h2 class="section">Nautica</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/nautica-voyage-sport_front.jpg" alt="Nautica Voyage Sport for Men">
-      <h3>Nautica Voyage Sport for Men</h3>
-      <p class="size">3.3 fl oz</p>
-      <p class="price">$24.99</p>
-    </div>
-    <div class="card">
-      <img src="images/nautica-voyage-heritage_front.jpg" alt="Nautica Voyage Heritage EDT">
-      <h3>Nautica Voyage Heritage EDT</h3>
-      <p class="size">100 ml</p>
-      <p class="price">$24.99</p>
-    </div>
-    <div class="card">
-      <img src="images/nautica-blue_front.jpg" alt="Nautica Blue EDT Spray for Men">
-      <h3>Nautica Blue EDT Spray for Men</h3>
-      <p class="size">3.3 oz / 100 mL</p>
-      <p class="price">$24.99</p>
-    </div>
-  </div>
+      .no-match {
+        display: none;
+        margin: 36px auto 10px;
+        max-width: 480px;
+        text-align: center;
+        padding: 26px 20px;
+        background: var(--surface);
+        border: 1px dashed var(--gold);
+        border-radius: 14px;
+      }
+      .no-match.show { display: block; }
+      .no-match h3 { margin: 0 0 6px; font-size: 1.1rem; }
+      .no-match p { margin: 0; color: var(--ink-soft); }
+      .result-line {
+        display: none;
+        margin: 18px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      .result-line.show { display: block; }
 
-  <h2 class="section">OP Blue (Ocean Pacific)</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/op-blue_front.jpg" alt="OP Blue For Him EDP">
-      <h3>OP Blue For Him EDP</h3>
-      <p class="size">3.4 oz / 100 mL</p>
-      <p class="price">$24.99</p>
-    </div>
-    <div class="card">
-      <img src="images/op-driftwood_front.jpg" alt="Ocean Pacific OP Driftwood EDP for Him">
-      <h3>Ocean Pacific OP Driftwood EDP for Him</h3>
-      <p class="size">3.4 oz / 100 mL</p>
-      <p class="price">$27.99</p>
-    </div>
-  </div>
+      /* ---------- Footer ---------- */
+      footer {
+        border-top: 2px solid var(--gold);
+        background: var(--surface);
+        margin-top: 20px;
+      }
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 22px 14px 30px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        text-align: center;
+      }
+      .footer-inner .values {
+        color: var(--ink);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 8px;
+      }
+      .footer-inner p { margin: 4px 0; }
 
-  <h2 class="section">Foods Savings Deals</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/domino-sugar_front.jpg" alt="Domino Sugar">
-      <h3>Domino Sugar</h3>
-      <p class="size">4 LB</p>
-      <p class="price">$4.99</p>
-    </div>
-    <div class="card">
-      <img src="images/truecane-sugar_front.jpg" alt="TrueCane Fine Granulated Sugar">
-      <h3>TrueCane Fine Granulated Sugar</h3>
-      <p class="size">4 LB</p>
-      <p class="price">$5.99</p>
-    </div>
-    <div class="card">
-      <img src="images/chefs-quality-peanut-butter_front.jpg" alt="Chef's Quality Creamy Peanut Butter">
-      <h3>Chef's Quality Creamy Peanut Butter</h3>
-      <p class="size">5 LB</p>
-      <p class="price">$14.99</p>
-    </div>
-  </div>
+      /* ---------- Cart drawer ---------- */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 14, 10, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 50;
+      }
+      .overlay.open { opacity: 1; pointer-events: auto; }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100dvh;
+        width: min(430px, 94vw);
+        background: var(--surface);
+        color: var(--ink);
+        z-index: 60;
+        transform: translateX(105%);
+        transition: transform 0.28s ease;
+        box-shadow: var(--drawer-shadow);
+        display: flex;
+        flex-direction: column;
+      }
+      .drawer.open { transform: translateX(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .drawer, .overlay { transition: none; }
+      }
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        border-bottom: 2px solid var(--gold);
+      }
+      .drawer-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+      .drawer-close {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 1.3rem;
+        line-height: 1;
+      }
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 18px;
+      }
+      .cart-empty {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 34px 10px;
+      }
+      .cart-empty strong { color: var(--ink); display: block; font-size: 1.05rem; margin-bottom: 6px; }
+      .cart-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-item-name { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+      .cart-item-meta { color: var(--ink-soft); font-size: 0.83rem; }
+      .cart-item-line { font-weight: 800; text-align: right; }
+      .cart-item-controls {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .qty-btn {
+        width: 38px;
+        height: 38px;
+        border: 1.5px solid var(--gold);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qty-num { min-width: 26px; text-align: center; font-weight: 800; font-size: 1rem; }
+      .remove-btn {
+        margin-left: auto;
+        min-height: 38px;
+        padding: 4px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #b3372c;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      @media (prefers-color-scheme: dark) { .remove-btn { color: #ff8a7a; } }
+      .drawer-foot {
+        border-top: 1px solid var(--line);
+        padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+        background: var(--surface);
+      }
+      .delivery-label {
+        display: block;
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin-bottom: 6px;
+      }
+      #delivery {
+        width: 100%;
+        min-height: 46px;
+        padding: 8px 10px;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        margin-bottom: 12px;
+      }
+      .totals { font-size: 0.95rem; }
+      .totals .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        color: var(--ink-soft);
+      }
+      .totals .row span:last-child { color: var(--ink); font-weight: 600; }
+      .totals .row.grand {
+        border-top: 1.5px solid var(--gold);
+        margin-top: 8px;
+        padding-top: 10px;
+        font-size: 1.12rem;
+      }
+      .totals .row.grand span { color: var(--ink); font-weight: 800; }
+      .wa-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 54px;
+        margin-top: 14px;
+        border: none;
+        border-radius: 12px;
+        background: var(--gold);
+        color: #1c1a15;
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .wa-btn svg { width: 24px; height: 24px; flex: none; }
+      .wa-btn.disabled { opacity: 0.45; pointer-events: none; }
+      .wa-note {
+        margin: 10px 0 0;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div>
+            <div class="brand">SBGG<span class="gold">EKRI20</span></div>
+            <div class="brand-sub">SBGGEKRI20 COOP — Shop</div>
+          </div>
+          <button class="cart-btn" id="cartOpen" type="button" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Cart
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search" type="search" inputmode="search" autocomplete="off"
+                 placeholder="Search products — type a name, e.g. Eros, Yara, Nautica…"
+                 aria-label="Search products by name" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button>
+        </div>
+      </div>
+    </header>
 
-  <h2 class="section">Beverly Hills Polo Club</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/bhpc-active-deodorant-spray_front.jpg" alt="BHPC Active Natural Deodorant Spray">
-      <h3>BHPC Active Natural Deodorant Spray</h3>
-      <p class="size">120 ml</p>
-      <p class="price">$14.99</p>
-    </div>
-    <div class="card">
-      <img src="images/bhpc-active-edt_front.jpg" alt="BHPC Active Eau de Toilette">
-      <h3>BHPC Active Eau de Toilette</h3>
-      <p class="size">120 ml</p>
-      <p class="price">$12.99</p>
-    </div>
-    <div class="card">
-      <h3>BHPC Active After Shave Splash (Aloe Vera)</h3>
-      <p class="size">170 ml</p>
-      <p class="price">$9.99</p>
-    </div>
-  </div>
+    <main id="shop">
+      <p class="result-line" id="resultLine" role="status"></p>
+      <div class="no-match" id="noMatch">
+        <h3>No product matches that name</h3>
+        <p>Check the spelling, or try a shorter word — like <em>yara</em>, <em>axe</em> or <em>sugar</em>.</p>
+      </div>
+      <div id="sections"></div>
+    </main>
 
-  <h2 class="section">LEG3ND Body Mist</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/leg3nd-red_front.jpg" alt="Red LEG3ND For Men Body Mist">
-      <h3>Red LEG3ND For Men Body Mist</h3>
-      <p class="size">90 ml</p>
-      <p class="price">$7.99</p>
-    </div>
-    <div class="card">
-      <img src="images/leg3nd-blue_front.jpg" alt="Blue LEG3ND For Men Body Mist">
-      <h3>Blue LEG3ND For Men Body Mist</h3>
-      <p class="size">90 ml</p>
-      <p class="price">$7.99</p>
-    </div>
-    <div class="card">
-      <img src="images/leg3nd-black_front.jpg" alt="Black LEG3ND For Men Body Mist">
-      <h3>Black LEG3ND For Men Body Mist</h3>
-      <p class="size">90 ml</p>
-      <p class="price">$7.99</p>
-    </div>
-  </div>
+    <footer>
+      <div class="footer-inner">
+        <p class="values">Jistis. Transparans. Respè. Disiplin.</p>
+        <p>Open Monday–Saturday, 9am–6pm ET · Sunday closed · 32 Benson St, West Haverstraw, NY 10993 · Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
+      </div>
+    </footer>
 
-  <h2 class="section">Degree Collection</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/degree-cool-rush_front.jpg" alt="Degree Cool Rush Deodorant">
-      <h3>Degree Cool Rush Deodorant</h3>
-      <p class="size">2.7 oz</p>
-      <p class="price">$5.99</p>
-    </div>
-    <div class="card">
-      <img src="images/degree-shower-clean_front.jpg" alt="Degree Shower Clean Deodorant">
-      <h3>Degree Shower Clean Deodorant</h3>
-      <p class="size">2.6 oz</p>
-      <p class="price">$4.99</p>
-    </div>
-  </div>
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Your Cart</h2>
+        <button class="drawer-close" id="cartClose" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot">
+        <label class="delivery-label" for="delivery">Delivery</label>
+        <select id="delivery">
+          <option value="0" data-label="Pickup / hand delivery">Pickup / hand delivery — $0</option>
+          <option value="7.33" data-label="Mail Zone 1">Mail Zone 1 — $7.33</option>
+          <option value="7.34" data-label="Mail Zone 2">Mail Zone 2 — $7.34</option>
+          <option value="8.62" data-label="Mail Zone 7">Mail Zone 7 — $8.62</option>
+          <option value="8.95" data-label="Mail Zone 8">Mail Zone 8 — $8.95</option>
+        </select>
+        <div class="totals">
+          <div class="row"><span>Items</span><span id="tItems">$0.00</span></div>
+          <div class="row"><span>Tax (8.375%)</span><span id="tTax">$0.00</span></div>
+          <div class="row"><span>Shipping</span><span id="tShip">$0.00</span></div>
+          <div class="row grand"><span>Total</span><span id="tTotal">$0.00</span></div>
+        </div>
+        <a class="wa-btn disabled" id="waBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Order on WhatsApp
+        </a>
+        <p class="wa-note">Georgy confirms every order personally on WhatsApp.</p>
+      </div>
+    </aside>
 
-  <h2 class="section">Have A Scent Collection (12 ml oils)</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/sauvage_luxury_promo.jpg" alt="Sauvage (Men)">
-      <h3>Sauvage (Men)</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/jadore_luxury_promo.jpg" alt="J'adore">
-      <h3>J'adore</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/no5_luxury_promo.jpg" alt="No 5">
-      <h3>No 5</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/polo_green_luxury_promo.jpg" alt="Polo (Green) (Pour Homme)">
-      <h3>Polo (Green) (Pour Homme)</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/baccarat_rouge_540_luxury_promo.jpg" alt="Baccarat Rouge 540">
-      <h3>Baccarat Rouge 540</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/cool_water_luxury_promo.jpg" alt="Cool Water (Pour Homme)">
-      <h3>Cool Water (Pour Homme)</h3>
-      <p class="size">12 ml oil</p>
-      <p class="price">$5.00</p>
-    </div>
-  </div>
+    <script>
+      // ---- Catalog: SBGGEKRI20 COOP WhatsApp catalog (Sòl membership items excluded) ----
+      // img: file name inside the images/ folder next to this page; null = text-only card.
+      var FAMILIES = [
+        "Featured",
+        "Soda And Energy Drinks",
+        "Eau De Parfum 100 ml / 3.4 fl oz",
+        "Adidas",
+        "Nautica",
+        "OP Blue (Ocean Pacific)",
+        "Foods Savings Deals",
+        "Beverly Hills Polo Club",
+        "LEG3ND Body Mist",
+        "Degree Collection",
+        "Have A Scent Collection (12 ml oils)",
+        "Ryan Blake Parfum 2.0 fl oz",
+        "Ryan Blake Perfume 1.0 fl oz",
+        "Ryan Blake — Inspired Scents",
+        "AXE Body Spray",
+        "Mini Eau De Parfum",
+        "Fragrances (Dicoo & Rissers pen sprays, 35 ml)",
+        "Asad And Collection (35 ml)",
+        "Mini Lattafa 5 ml",
+        "Curve Fragrance",
+        "Diamonds by Elizabeth Taylor",
+        "IZOD Red EDT Spray Collection",
+        "Jean Rish Collection"
+      ];
 
-  <h2 class="section">Ryan Blake Parfum 2.0 fl oz</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Ryan Blake No. 138 (Pour Homme)</h3>
-      <p class="size">2.0 fl oz (59 ml)</p>
-      <p class="price">$16.99</p>
-    </div>
-    <div class="card">
-      <h3>Ryan Blake #139 – Red Stripe (Pour Homme)</h3>
-      <p class="size">2.0 fl oz</p>
-      <p class="price">$17.00</p>
-    </div>
-    <div class="card">
-      <h3>Ryan Blake No. 140 – House Blend</h3>
-      <p class="size">2.0 fl oz</p>
-      <p class="price">$17.00</p>
-    </div>
-  </div>
+      var PRODUCTS = [
+        // Featured — confirmed prices
+        { f: "Featured", n: "Invictus Oil", s: "12ml", p: 5.00, img: "invictus_luxury_promo.jpg" },
+        { f: "Featured", n: "Eros Oil", s: "12ml", p: 4.99, img: "eros_luxury_promo.jpg" },
+        { f: "Featured", n: "Aventus Oil", s: "12ml", p: 4.99, img: "aventus_luxury_promo.jpg" },
+        { f: "Featured", n: "Miss Dior Oil", s: "12ml", p: 4.99, img: "missdior_luxury_promo.jpg" },
 
-  <h2 class="section">Ryan Blake Perfume 1.0 fl oz</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/rb37-invictus_front.jpg" alt="RB37 – Invictus (Men)">
-      <h3>RB37 – Invictus (Men)</h3>
-      <p class="size">1.0 fl oz spray</p>
-      <p class="price">$9.99</p>
-    </div>
-    <div class="card">
-      <h3>RB73 – Moschino Toy Boy (Men)</h3>
-      <p class="size">1.0 fl oz</p>
-      <p class="price">$9.99</p>
-    </div>
-    <div class="card">
-      <img src="images/rb54-pour-femme_front.jpg" alt="Ryan Blake 54 Pour Femme">
-      <h3>Ryan Blake 54 Pour Femme</h3>
-      <p class="size">1.0 fl oz</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <h3>RB72 – Gucci Guilty (Men)</h3>
-      <p class="size">1.0 fl oz</p>
-      <p class="price">$9.99</p>
-    </div>
-    <div class="card">
-      <img src="images/rb56-cloud_front.jpg" alt="RB56 – Ariana Grande Cloud (Women)">
-      <h3>RB56 – Ariana Grande Cloud (Women)</h3>
-      <p class="size">1.8 fl oz</p>
-      <p class="price">$9.99</p>
-    </div>
-    <div class="card">
-      <img src="images/rb174-cloud_front.jpg" alt="BIG_RB174 — Smells Like Ariana Grande Cloud">
-      <h3>BIG_RB174 — Smells Like Ariana Grande Cloud</h3>
-      <p class="size">2.0 oz</p>
-      <p class="price">$16.99</p>
-    </div>
-  </div>
+        // Soda And Energy Drinks
+        { f: "Soda And Energy Drinks", n: "FOCO Coconut Juice", s: "17.6 fl oz (520 mL)", p: 2.00, img: "foco-coconut-juice_front.jpg" },
+        { f: "Soda And Energy Drinks", n: "X-TREM RED – High Caffeine Drink", s: "", p: 2.50, img: "xtrem-red_front.jpg" },
+        { f: "Soda And Energy Drinks", n: "Rodosto Malt Energy Drink", s: "16 fl oz (480 mL)", p: 2.50, img: "rodosto-malt_front.jpg" },
 
-  <h2 class="section">Ryan Blake — Inspired Scents</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/rb21-good-girl_front.jpg" alt="Ryan Blake 21 – Inspired by Good Girl (Carolina Herrera)">
-      <h3>Ryan Blake 21 – Inspired by Good Girl (Carolina Herrera)</h3>
-      <p class="size">1.0 fl oz</p>
-      <p class="price">$10.00</p>
-    </div>
-  </div>
+        // Eau De Parfum 100 ml / 3.4 fl oz
+        { f: "Eau De Parfum 100 ml / 3.4 fl oz", n: "Jean Rish Aqva Essence Pour Homme", s: "3.4 oz / 100 mL", p: 24.99, img: "jean-rish-aqva-essence_front.jpg" },
 
-  <h2 class="section">AXE Body Spray</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/axe-excite_front.jpg" alt="AXE Excite Body Spray">
-      <h3>AXE Excite Body Spray</h3>
-      <p class="size">150 ml</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/axe-black-vanilla_front.jpg" alt="AXE Black Vanilla Body Spray">
-      <h3>AXE Black Vanilla Body Spray</h3>
-      <p class="size">150 ml</p>
-      <p class="price">$5.00</p>
-    </div>
-    <div class="card">
-      <img src="images/axe-apollo_front.jpg" alt="AXE Apollo Body Spray">
-      <h3>AXE Apollo Body Spray</h3>
-      <p class="size">150 ml</p>
-      <p class="price">$5.00</p>
-    </div>
-  </div>
+        // Adidas
+        { f: "Adidas", n: "Adidas Get Ready! For Him", s: "3.4 fl oz (100 ml)", p: 17.99, img: "adidas-get-ready_front.jpg" },
+        { f: "Adidas", n: "Adidas Ice Dive EDT for Men", s: "3.3 oz / 100 mL", p: 17.99, img: "adidas-ice-dive_front.jpg" },
+        { f: "Adidas", n: "Adidas Victory League EDT for Men", s: "3.3 oz / 100 mL", p: 17.99, img: "adidas-victory-league_front.jpg" },
 
-  <h2 class="section">Mini Eau De Parfum</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/joy-by-dior-mini_front.jpg" alt="JOY by Dior – EDP Mini">
-      <h3>JOY by Dior – EDP Mini</h3>
-      <p class="size">5 ml</p>
-      <p class="price">$8.00</p>
-    </div>
-    <div class="card">
-      <img src="images/si-armani-mini_front.jpg" alt="Sì by Giorgio Armani – EDP Mini">
-      <h3>Sì by Giorgio Armani – EDP Mini</h3>
-      <p class="size">7 ml</p>
-      <p class="price">$8.00</p>
-    </div>
-  </div>
+        // Nautica
+        { f: "Nautica", n: "Nautica Voyage Sport for Men", s: "3.3 fl oz", p: 24.99, img: "nautica-voyage-sport_front.jpg" },
+        { f: "Nautica", n: "Nautica Voyage Heritage EDT", s: "100 ml", p: 24.99, img: "nautica-voyage-heritage_front.jpg" },
+        { f: "Nautica", n: "Nautica Blue EDT Spray for Men", s: "3.3 oz / 100 mL", p: 24.99, img: "nautica-blue_front.jpg" },
 
-  <h2 class="section">Fragrances (Dicoo &amp; Rissers pen sprays, 35 ml)</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Miss Dicoo — Women</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <h3>DICOO – J'adore</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <img src="images/dicoo-chance-encounter_front.jpg" alt="Chance Encounter — Women">
-      <h3>Chance Encounter — Women</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <img src="images/rissers-yara-pink_front.jpg" alt="Rissers – YARA (Pink/White Box, Pink Bottle)">
-      <h3>Rissers – YARA (Pink/White Box, Pink Bottle)</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <h3>YARA (Pink/White – Silver Cap)</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-  </div>
+        // OP Blue (Ocean Pacific)
+        { f: "OP Blue (Ocean Pacific)", n: "OP Blue For Him EDP", s: "3.4 oz / 100 mL", p: 24.99, img: "op-blue_front.jpg" },
+        { f: "OP Blue (Ocean Pacific)", n: "Ocean Pacific OP Driftwood EDP for Him", s: "3.4 oz / 100 mL", p: 27.99, img: "op-driftwood_front.jpg" },
 
-  <h2 class="section">Asad And Collection (35 ml)</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Amber Al Arab EDP</h3>
-      <p class="size">1.18 fl oz (35 ml)</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <img src="images/eternity-ck_front.jpg" alt="Eternity EDP — by Calvin Klein">
-      <h3>Eternity EDP — by Calvin Klein</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-    <div class="card">
-      <h3>Jouer Natural Body Spray</h3>
-      <p class="size">35 ml</p>
-      <p class="price">$10.00</p>
-    </div>
-  </div>
+        // Foods Savings Deals
+        { f: "Foods Savings Deals", n: "Domino Sugar", s: "4 LB", p: 4.99, img: "domino-sugar_front.jpg" },
+        { f: "Foods Savings Deals", n: "TrueCane Fine Granulated Sugar", s: "4 LB", p: 5.99, img: "truecane-sugar_front.jpg" },
+        { f: "Foods Savings Deals", n: "Chef's Quality Creamy Peanut Butter", s: "5 LB", p: 14.99, img: "chefs-quality-peanut-butter_front.jpg" },
 
-  <h2 class="section">Mini Lattafa 5 ml</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/lattafa-yara-candy-mini_front.jpg" alt="Yara Candy – Lattafa (Women)">
-      <h3>Yara Candy – Lattafa (Women)</h3>
-      <p class="size">5 ml (pink)</p>
-      <p class="price">$12.00</p>
-    </div>
-    <div class="card">
-      <img src="images/lattafa-yara-tous-mini_front.jpg" alt="YARA (Yellow Bottle) – Lattafa">
-      <h3>YARA (Yellow Bottle) – Lattafa</h3>
-      <p class="size">5 ml</p>
-      <p class="price">$12.00</p>
-    </div>
-    <div class="card">
-      <img src="images/lattafa-yara-mini_front.jpg" alt="Yara – Lattafa (Women)">
-      <h3>Yara – Lattafa (Women)</h3>
-      <p class="size">5 ml (white)</p>
-      <p class="price">$12.00</p>
-    </div>
-  </div>
+        // Beverly Hills Polo Club
+        { f: "Beverly Hills Polo Club", n: "BHPC Active Natural Deodorant Spray", s: "120 ml", p: 14.99, img: "bhpc-active-deodorant-spray_front.jpg" },
+        { f: "Beverly Hills Polo Club", n: "BHPC Active Eau de Toilette", s: "120 ml", p: 12.99, img: "bhpc-active-edt_front.jpg" },
+        { f: "Beverly Hills Polo Club", n: "BHPC Active After Shave Splash (Aloe Vera)", s: "170 ml", p: 9.99, img: null },
 
-  <h2 class="section">Curve Fragrance</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/curve-wave_front.jpg" alt="Curve Wave for Men — Eau de Cologne">
-      <h3>Curve Wave for Men — Eau de Cologne</h3>
-      <p class="size">100 ml</p>
-      <p class="price">$29.99</p>
-    </div>
-    <div class="card">
-      <img src="images/curve-connect_front.jpg" alt="Curve Connect Cologne for Men">
-      <h3>Curve Connect Cologne for Men</h3>
-      <p class="size">4.2 oz</p>
-      <p class="price">$29.99</p>
-    </div>
-    <div class="card">
-      <img src="images/curve-sport_front.jpg" alt="Curve Sport Cologne Spray for Men">
-      <h3>Curve Sport Cologne Spray for Men</h3>
-      <p class="size">4.2 oz / 125 mL</p>
-      <p class="price">$29.99</p>
-    </div>
-  </div>
+        // LEG3ND Body Mist
+        { f: "LEG3ND Body Mist", n: "Red LEG3ND For Men Body Mist", s: "90 ml", p: 7.99, img: "leg3nd-red_front.jpg" },
+        { f: "LEG3ND Body Mist", n: "Blue LEG3ND For Men Body Mist", s: "90 ml", p: 7.99, img: "leg3nd-blue_front.jpg" },
+        { f: "LEG3ND Body Mist", n: "Black LEG3ND For Men Body Mist", s: "90 ml", p: 7.99, img: "leg3nd-black_front.jpg" },
 
-  <h2 class="section">Diamonds by Elizabeth Taylor</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/diamonds-sapphires_front.jpg" alt="Diamonds &amp; Sapphires EDT">
-      <h3>Diamonds &amp; Sapphires EDT</h3>
-      <p class="size">3.3 oz / 100 mL</p>
-      <p class="price">$24.99</p>
-    </div>
-    <div class="card">
-      <img src="images/diamonds-rubies_front.jpg" alt="Diamonds &amp; Rubies EDT">
-      <h3>Diamonds &amp; Rubies EDT</h3>
-      <p class="size">3.3 oz / 100 mL</p>
-      <p class="price">$27.99</p>
-    </div>
-  </div>
+        // Degree Collection
+        { f: "Degree Collection", n: "Degree Cool Rush Deodorant", s: "2.7 oz", p: 5.99, img: "degree-cool-rush_front.jpg" },
+        { f: "Degree Collection", n: "Degree Shower Clean Deodorant", s: "2.6 oz", p: 4.99, img: "degree-shower-clean_front.jpg" },
 
-  <h2 class="section">IZOD Red EDT Spray Collection</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/izod-red_front.jpg" alt="IZOD Red EDT for Men">
-      <h3>IZOD Red EDT for Men</h3>
-      <p class="size">3.4 fl oz / 100 ml</p>
-      <p class="price">$24.99</p>
-    </div>
-    <div class="card">
-      <img src="images/izod-edt_front.jpg" alt="IZOD EDT Men">
-      <h3>IZOD EDT Men</h3>
-      <p class="size">1.7 oz / 50 mL</p>
-      <p class="price">$15.99</p>
-    </div>
-  </div>
+        // Have A Scent Collection (12 ml oils)
+        { f: "Have A Scent Collection (12 ml oils)", n: "Sauvage (Men)", s: "12 ml oil", p: 5.00, img: "sauvage_luxury_promo.jpg" },
+        { f: "Have A Scent Collection (12 ml oils)", n: "J'adore", s: "12 ml oil", p: 5.00, img: "jadore_luxury_promo.jpg" },
+        { f: "Have A Scent Collection (12 ml oils)", n: "No 5", s: "12 ml oil", p: 5.00, img: "no5_luxury_promo.jpg" },
+        { f: "Have A Scent Collection (12 ml oils)", n: "Polo (Green) (Pour Homme)", s: "12 ml oil", p: 5.00, img: "polo_green_luxury_promo.jpg" },
+        { f: "Have A Scent Collection (12 ml oils)", n: "Baccarat Rouge 540", s: "12 ml oil", p: 5.00, img: "baccarat_rouge_540_luxury_promo.jpg" },
+        { f: "Have A Scent Collection (12 ml oils)", n: "Cool Water (Pour Homme)", s: "12 ml oil", p: 5.00, img: "cool_water_luxury_promo.jpg" },
 
-  <h2 class="section">Jean Rish Collection</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/jean-rish-majestic-wood_front.jpg" alt="Majestic Wood Pour Homme — Jean Rish">
-      <h3>Majestic Wood Pour Homme — Jean Rish</h3>
-      <p class="size">100 mL</p>
-      <p class="price">$35.99</p>
-    </div>
-  </div>
+        // Ryan Blake Parfum 2.0 fl oz
+        { f: "Ryan Blake Parfum 2.0 fl oz", n: "Ryan Blake No. 138 (Pour Homme)", s: "2.0 fl oz (59 ml)", p: 16.99, img: null },
+        { f: "Ryan Blake Parfum 2.0 fl oz", n: "Ryan Blake #139 – Red Stripe (Pour Homme)", s: "2.0 fl oz", p: 17.00, img: null },
+        { f: "Ryan Blake Parfum 2.0 fl oz", n: "Ryan Blake No. 140 – House Blend", s: "2.0 fl oz", p: 17.00, img: null },
 
-  <a class="order" href="https://wa.me/message/JW642JYPC4P2L1">Order by WhatsApp</a>
-  <div class="info">
-    <p>Open Monday–Saturday, 9am–6pm ET · Sunday closed</p>
-    <p>32 Benson St, West Haverstraw, NY 10993</p>
-    <p>Payment by cash, Zelle, or bank transfer. Every payment gets a receipt.</p>
-  </div>
-</main>
-<footer>© SBGGEKRI20</footer>
-</body>
+        // Ryan Blake Perfume 1.0 fl oz
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "RB37 – Invictus (Men)", s: "1.0 fl oz spray", p: 9.99, img: "rb37-invictus_front.jpg" },
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "RB73 – Moschino Toy Boy (Men)", s: "1.0 fl oz", p: 9.99, img: null },
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "Ryan Blake 54 Pour Femme", s: "1.0 fl oz", p: 10.00, img: "rb54-pour-femme_front.jpg" },
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "RB72 – Gucci Guilty (Men)", s: "1.0 fl oz", p: 9.99, img: null },
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "RB56 – Ariana Grande Cloud (Women)", s: "1.8 fl oz", p: 9.99, img: "rb56-cloud_front.jpg" },
+        { f: "Ryan Blake Perfume 1.0 fl oz", n: "BIG_RB174 — Smells Like Ariana Grande Cloud", s: "2.0 oz", p: 16.99, img: "rb174-cloud_front.jpg" },
+
+        // Ryan Blake — Inspired Scents
+        { f: "Ryan Blake — Inspired Scents", n: "Ryan Blake 21 – Inspired by Good Girl (Carolina Herrera)", s: "1.0 fl oz", p: 10.00, img: "rb21-good-girl_front.jpg" },
+
+        // AXE Body Spray
+        { f: "AXE Body Spray", n: "AXE Excite Body Spray", s: "150 ml", p: 5.00, img: "axe-excite_front.jpg" },
+        { f: "AXE Body Spray", n: "AXE Black Vanilla Body Spray", s: "150 ml", p: 5.00, img: "axe-black-vanilla_front.jpg" },
+        { f: "AXE Body Spray", n: "AXE Apollo Body Spray", s: "150 ml", p: 5.00, img: "axe-apollo_front.jpg" },
+
+        // Mini Eau De Parfum
+        { f: "Mini Eau De Parfum", n: "JOY by Dior – EDP Mini", s: "5 ml", p: 8.00, img: "joy-by-dior-mini_front.jpg" },
+        { f: "Mini Eau De Parfum", n: "Sì by Giorgio Armani – EDP Mini", s: "7 ml", p: 8.00, img: "si-armani-mini_front.jpg" },
+
+        // Fragrances (Dicoo & Rissers pen sprays, 35 ml)
+        { f: "Fragrances (Dicoo & Rissers pen sprays, 35 ml)", n: "Miss Dicoo — Women", s: "35 ml", p: 10.00, img: null },
+        { f: "Fragrances (Dicoo & Rissers pen sprays, 35 ml)", n: "DICOO – J'adore", s: "35 ml", p: 10.00, img: null },
+        { f: "Fragrances (Dicoo & Rissers pen sprays, 35 ml)", n: "Chance Encounter — Women", s: "35 ml", p: 10.00, img: "dicoo-chance-encounter_front.jpg" },
+        { f: "Fragrances (Dicoo & Rissers pen sprays, 35 ml)", n: "Rissers – YARA (Pink/White Box, Pink Bottle)", s: "35 ml", p: 10.00, img: "rissers-yara-pink_front.jpg" },
+        { f: "Fragrances (Dicoo & Rissers pen sprays, 35 ml)", n: "YARA (Pink/White – Silver Cap)", s: "35 ml", p: 10.00, img: null },
+
+        // Asad And Collection (35 ml)
+        { f: "Asad And Collection (35 ml)", n: "Amber Al Arab EDP", s: "1.18 fl oz (35 ml)", p: 10.00, img: null },
+        { f: "Asad And Collection (35 ml)", n: "Eternity EDP — by Calvin Klein", s: "35 ml", p: 10.00, img: "eternity-ck_front.jpg" },
+        { f: "Asad And Collection (35 ml)", n: "Jouer Natural Body Spray", s: "35 ml", p: 10.00, img: null },
+
+        // Mini Lattafa 5 ml
+        { f: "Mini Lattafa 5 ml", n: "Yara Candy – Lattafa (Women)", s: "5 ml (pink)", p: 12.00, img: "lattafa-yara-candy-mini_front.jpg" },
+        { f: "Mini Lattafa 5 ml", n: "YARA (Yellow Bottle) – Lattafa", s: "5 ml", p: 12.00, img: "lattafa-yara-tous-mini_front.jpg" },
+        { f: "Mini Lattafa 5 ml", n: "Yara – Lattafa (Women)", s: "5 ml (white)", p: 12.00, img: "lattafa-yara-mini_front.jpg" },
+
+        // Curve Fragrance
+        { f: "Curve Fragrance", n: "Curve Wave for Men — Eau de Cologne", s: "100 ml", p: 29.99, img: "curve-wave_front.jpg" },
+        { f: "Curve Fragrance", n: "Curve Connect Cologne for Men", s: "4.2 oz", p: 29.99, img: "curve-connect_front.jpg" },
+        { f: "Curve Fragrance", n: "Curve Sport Cologne Spray for Men", s: "4.2 oz / 125 mL", p: 29.99, img: "curve-sport_front.jpg" },
+
+        // Diamonds by Elizabeth Taylor
+        { f: "Diamonds by Elizabeth Taylor", n: "Diamonds & Sapphires EDT", s: "3.3 oz / 100 mL", p: 24.99, img: "diamonds-sapphires_front.jpg" },
+        { f: "Diamonds by Elizabeth Taylor", n: "Diamonds & Rubies EDT", s: "3.3 oz / 100 mL", p: 27.99, img: "diamonds-rubies_front.jpg" },
+
+        // IZOD Red EDT Spray Collection
+        { f: "IZOD Red EDT Spray Collection", n: "IZOD Red EDT for Men", s: "3.4 fl oz / 100 ml", p: 24.99, img: "izod-red_front.jpg" },
+        { f: "IZOD Red EDT Spray Collection", n: "IZOD EDT Men", s: "1.7 oz / 50 mL", p: 15.99, img: "izod-edt_front.jpg" },
+
+        // Jean Rish Collection
+        { f: "Jean Rish Collection", n: "Majestic Wood Pour Homme — Jean Rish", s: "100 mL", p: 35.99, img: "jean-rish-majestic-wood_front.jpg" }
+      ];
+
+      var TAX_RATE = 0.08375;
+      var WA_NUMBER = "13473167242";
+
+      function money(n) { return "$" + n.toFixed(2); }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      // ---- Render product sections ----
+      var sectionsEl = document.getElementById("sections");
+      var html = "";
+      FAMILIES.forEach(function (fam) {
+        var items = PRODUCTS.filter(function (p) { return p.f === fam; });
+        if (!items.length) return;
+        html += '<section class="family" data-family="' + esc(fam) + '">';
+        html += '<div class="family-head"><h2>' + esc(fam) + '</h2><div class="rule"></div></div>';
+        if (fam === "Featured") {
+          html += '<p class="family-note">Prices are for the product only. Shipping and tax not included.</p>';
+        }
+        html += '<div class="grid">';
+        items.forEach(function (p) {
+          var idx = PRODUCTS.indexOf(p);
+          html += '<article class="card" data-idx="' + idx + '" data-search="' +
+            esc((p.n + " " + p.f).toLowerCase()) + '">';
+          if (p.img) {
+            html += '<div class="photo"><img src="images/' + esc(p.img) + '" alt="' + esc(p.n) +
+              '" loading="lazy" onerror="this.parentNode.classList.add(\'gone\')"></div>';
+          }
+          html += '<div class="card-body">';
+          html += '<div class="card-name">' + esc(p.n) + '</div>';
+          html += '<div class="card-size">' + esc(p.s || "") + '</div>';
+          html += '<div class="card-foot"><div class="card-price">' + money(p.p) + '</div>';
+          html += '<button class="add-btn" type="button" data-add="' + idx + '">Add to Cart</button>';
+          html += '</div></div></article>';
+        });
+        html += '</div></section>';
+      });
+      sectionsEl.innerHTML = html;
+
+      // ---- Search: filter cards live by name + family ----
+      var searchInput = document.getElementById("search");
+      var searchClear = document.getElementById("searchClear");
+      var noMatch = document.getElementById("noMatch");
+      var resultLine = document.getElementById("resultLine");
+
+      function applySearch() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        var cards = sectionsEl.querySelectorAll(".card");
+        for (var i = 0; i < cards.length; i++) {
+          var hit = !q || cards[i].getAttribute("data-search").indexOf(q) !== -1;
+          cards[i].style.display = hit ? "" : "none";
+          if (hit) visible++;
+        }
+        var secs = sectionsEl.querySelectorAll("section.family");
+        for (var j = 0; j < secs.length; j++) {
+          var any = secs[j].querySelectorAll('.card:not([style*="none"])').length > 0;
+          // count visible children directly (style check above is fragile across browsers)
+          var kids = secs[j].querySelectorAll(".card");
+          any = false;
+          for (var k = 0; k < kids.length; k++) {
+            if (kids[k].style.display !== "none") { any = true; break; }
+          }
+          secs[j].style.display = any ? "" : "none";
+        }
+        noMatch.classList.toggle("show", q !== "" && visible === 0);
+        if (q) {
+          resultLine.textContent = visible === 1
+            ? "1 product found for \u201C" + searchInput.value.trim() + "\u201D"
+            : visible + " products found for \u201C" + searchInput.value.trim() + "\u201D";
+          resultLine.classList.add("show");
+        } else {
+          resultLine.classList.remove("show");
+        }
+        searchClear.classList.toggle("show", q !== "");
+      }
+      searchInput.addEventListener("input", applySearch);
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        applySearch();
+        searchInput.focus();
+      });
+
+      // ---- Cart (in-memory, local only) ----
+      var cart = {}; // idx -> qty
+      var cartCountEl = document.getElementById("cartCount");
+      var cartBody = document.getElementById("cartBody");
+      var deliverySel = document.getElementById("delivery");
+      var waBtn = document.getElementById("waBtn");
+      var drawer = document.getElementById("drawer");
+      var overlay = document.getElementById("overlay");
+
+      function cartEntries() {
+        return Object.keys(cart).map(function (k) {
+          return { idx: Number(k), qty: cart[k], product: PRODUCTS[Number(k)] };
+        }).filter(function (e) { return e.qty > 0; });
+      }
+      function cartCount() {
+        return cartEntries().reduce(function (sum, e) { return sum + e.qty; }, 0);
+      }
+      function cartSubtotal() {
+        return cartEntries().reduce(function (sum, e) { return sum + e.qty * e.product.p; }, 0);
+      }
+
+      function renderCart() {
+        var entries = cartEntries();
+        cartCountEl.textContent = cartCount();
+        if (!entries.length) {
+          cartBody.innerHTML = '<div class="cart-empty"><strong>Your cart is empty</strong>' +
+            'Tap \u201CAdd to Cart\u201D on any product and it will show up here.</div>';
+        } else {
+          var h = "";
+          entries.forEach(function (e) {
+            h += '<div class="cart-item">';
+            h += '<div><div class="cart-item-name">' + esc(e.product.n) + '</div>' +
+              '<div class="cart-item-meta">' +
+              (e.product.s ? esc(e.product.s) + ' · ' : '') + money(e.product.p) + ' each</div></div>';
+            h += '<div class="cart-item-line">' + money(e.qty * e.product.p) + '</div>';
+            h += '<div class="cart-item-controls">' +
+              '<button class="qty-btn" type="button" data-dec="' + e.idx + '" aria-label="One less">−</button>' +
+              '<span class="qty-num">' + e.qty + '</span>' +
+              '<button class="qty-btn" type="button" data-inc="' + e.idx + '" aria-label="One more">+</button>' +
+              '<button class="remove-btn" type="button" data-remove="' + e.idx + '">Remove</button>' +
+              '</div>';
+            h += '</div>';
+          });
+          cartBody.innerHTML = h;
+        }
+        updateTotals();
+      }
+
+      function updateTotals() {
+        var sub = cartSubtotal();
+        var ship = parseFloat(deliverySel.value) || 0;
+        var tax = sub * TAX_RATE;
+        var total = sub + tax + ship;
+        document.getElementById("tItems").textContent = money(sub);
+        document.getElementById("tTax").textContent = money(tax);
+        document.getElementById("tShip").textContent = money(ship);
+        document.getElementById("tTotal").textContent = money(total);
+
+        var entries = cartEntries();
+        if (!entries.length) {
+          waBtn.classList.add("disabled");
+          waBtn.setAttribute("href", "#");
+          return;
+        }
+        waBtn.classList.remove("disabled");
+        var lines = entries.map(function (e) {
+          var line = e.qty + " \u00D7 " + e.product.n;
+          if (e.product.s) line += " \u2014 " + e.product.s;
+          line += " \u2014 " + money(e.qty * e.product.p);
+          return line;
+        });
+        var deliveryLabel = deliverySel.options[deliverySel.selectedIndex].getAttribute("data-label");
+        var msg = "New order \u2014 SBGGEKRI20 Shop\n" +
+          lines.join("\n") + "\n" +
+          "Delivery: " + deliveryLabel + "\n" +
+          "Items: " + money(sub) + " \u00B7 Tax (8.375%): " + money(tax) +
+          " \u00B7 Shipping: " + money(ship) + " \u00B7 Total: " + money(total) + "\n\n" +
+          "Name:\nAddress:";
+        waBtn.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg));
+      }
+
+      deliverySel.addEventListener("change", updateTotals);
+
+      // Add to cart (event delegation covers grid + drawer controls)
+      document.addEventListener("click", function (ev) {
+        var add = ev.target.closest("[data-add]");
+        if (add) {
+          var idx = add.getAttribute("data-add");
+          cart[idx] = (cart[idx] || 0) + 1;
+          renderCart();
+          var btn = document.getElementById("cartOpen");
+          btn.classList.remove("bump");
+          void btn.offsetWidth;
+          btn.classList.add("bump");
+          var original = add.textContent;
+          add.textContent = "Added \u2713";
+          add.classList.add("added");
+          setTimeout(function () {
+            add.textContent = original;
+            add.classList.remove("added");
+          }, 1100);
+          return;
+        }
+        var inc = ev.target.closest("[data-inc]");
+        if (inc) { cart[inc.getAttribute("data-inc")]++; renderCart(); return; }
+        var dec = ev.target.closest("[data-dec]");
+        if (dec) {
+          var d = dec.getAttribute("data-dec");
+          cart[d]--;
+          if (cart[d] <= 0) delete cart[d];
+          renderCart();
+          return;
+        }
+        var rem = ev.target.closest("[data-remove]");
+        if (rem) { delete cart[rem.getAttribute("data-remove")]; renderCart(); return; }
+      });
+
+      // ---- Drawer open/close ----
+      function openCart() {
+        drawer.classList.add("open");
+        overlay.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCart() {
+        drawer.classList.remove("open");
+        overlay.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("cartOpen").addEventListener("click", openCart);
+      document.getElementById("cartClose").addEventListener("click", closeCart);
+      overlay.addEventListener("click", closeCart);
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closeCart();
+      });
+
+      renderCart();
+    </script>
+  </body>
 </html>
