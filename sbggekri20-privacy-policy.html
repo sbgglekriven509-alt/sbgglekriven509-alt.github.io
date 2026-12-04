@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Privacy Policy for SBGGEKRI20 COOP — what we collect for shop orders and Sòl savings, how we use it, and how to contact us." />
+<link rel="icon" href="data:," />
+<title>SBGGEKRI20 Privacy Policy</title>
+<style>
+  button, a.btn, [role="button"] { min-height: 48px; }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f4f6f3;
+    --card:#ffffff;
+    --text:#182018;
+    --muted:#5a665a;
+    --line:#dde3dc;
+    --green:#14532d;
+    --green-2:#1a6b3c;
+    --green-soft:#eaf3ec;
+    --gold:#b7791f;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111511;
+      --bg-soft:#171c17;
+      --card:#171c17;
+      --text:#eef2ee;
+      --muted:#a8b5a8;
+      --line:#2a332a;
+      --green:#7bc98f;
+      --green-2:#7bc98f;
+      --green-soft:#1c2b1f;
+      --gold:#e3b341;
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green-2); text-underline-offset:3px}
+  a:focus-visible, .btn:focus-visible{outline:3px solid var(--green); outline-offset:3px; border-radius:6px}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px 56px}
+
+  /* Header */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    padding:18px 0 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{font-weight:800; letter-spacing:.04em; font-size:15px}
+  .brand span{color:var(--green-2)}
+  .topbar-meta{font-size:13.5px; color:var(--muted)}
+  .topbar-meta a{font-weight:600}
+
+  header.hero{padding:36px 0 8px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--green-2); margin-bottom:14px;
+  }
+  .kicker::before{content:""; width:28px; height:2px; background:var(--green-2); display:inline-block}
+  h1{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 8vw, 54px);
+    line-height:1.02; letter-spacing:-.02em; font-weight:700;
+    margin:0 0 14px;
+  }
+  .lede{font-size:19px; line-height:1.55; color:var(--muted); margin:0 0 10px; max-width:62ch}
+  .values{font-family: Georgia, serif; font-style:italic; font-size:16px; color:var(--text); margin:14px 0 0}
+  .updated{
+    margin-top:20px; display:flex; flex-wrap:wrap; gap:8px 18px;
+    font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px;
+  }
+  .updated strong{color:var(--text)}
+
+  /* In short */
+  .short{
+    margin:28px 0 8px;
+    background:var(--green-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 18px;
+  }
+  .short h2{margin:0 0 12px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .short ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+  .short li{display:flex; gap:12px; align-items:flex-start; font-size:16.5px; line-height:1.5}
+  .short li b{flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:14px; margin-top:1px}
+  @media (prefers-color-scheme: dark){ .short li b{background:var(--green); color:#0f1a10} }
+
+  /* TOC */
+  nav.toc{margin:26px 0 6px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  nav.toc p{margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  nav.toc ol{margin:0; padding-left:20px; columns:2; column-gap:32px}
+  nav.toc li{margin:0 0 7px; break-inside:avoid}
+  nav.toc a{color:var(--text); text-decoration:none; font-size:15.5px; padding:4px 0; display:inline-block; min-height:32px}
+  nav.toc a:hover{text-decoration:underline; color:var(--green-2)}
+  @media (max-width:560px){ nav.toc ol{columns:1} }
+
+  /* Sections */
+  section{padding:26px 0 4px; scroll-margin-top:16px}
+  section + section{border-top:1px solid var(--line); margin-top:22px}
+  .num{font-size:13px; font-weight:800; letter-spacing:.1em; color:var(--green-2); margin-bottom:6px}
+  h2.sec{font-family: Georgia, serif; font-size:27px; line-height:1.15; margin:0 0 12px; letter-spacing:-.01em}
+  p{margin:0 0 12px}
+  ul.plain{margin:0 0 14px; padding-left:20px}
+  ul.plain li{margin-bottom:7px}
+  ul.plain li::marker{color:var(--green-2)}
+  strong{font-weight:700}
+
+  .table-wrap{margin:14px 0 16px; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  table{width:100%; border-collapse:collapse; font-size:15.5px}
+  th,td{text-align:left; padding:13px 14px; vertical-align:top}
+  th{background:var(--bg-soft); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  tr+tr td{border-top:1px solid var(--line)}
+  td:first-child{font-weight:700; white-space:nowrap}
+  @media (max-width:560px){
+    table, tbody, tr, td{display:block; width:100%}
+    thead{display:none}
+    tr{padding:6px 0}
+    tr+tr{border-top:1px solid var(--line)}
+    td{border:none !important; padding:6px 14px}
+    td:first-child{padding-top:12px; white-space:normal}
+    td:last-child{padding-bottom:12px; color:var(--muted)}
+  }
+
+  .callout{
+    background:var(--bg-soft); border-radius:12px; padding:18px;
+    margin:16px 0; font-size:16px;
+  }
+  .callout p:last-child{margin-bottom:0}
+  .never{border:1px solid var(--line); border-radius:12px; padding:18px; margin:16px 0}
+  .never ul{margin:0; padding-left:20px}
+  .never li{margin-bottom:6px}
+
+  /* Contact */
+  .contact{
+    margin-top:34px; background:var(--text); color:var(--bg);
+    border-radius:16px; padding:26px 22px;
+  }
+  @media (prefers-color-scheme: dark){ .contact{background:#eef2ee; color:#111511} }
+  .contact h2{font-family:Georgia,serif; font-size:28px; margin:0 0 8px; line-height:1.15}
+  .contact p{opacity:.85; margin-bottom:18px}
+  .contact-grid{display:grid; gap:10px}
+  @media (min-width:560px){ .contact-grid{grid-template-columns:1fr 1fr} }
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 16px; border-radius:10px; font-weight:700; font-size:16px;
+    text-decoration:none; text-align:center;
+  }
+  .btn-wa{background:#1f9d55; color:#fff}
+  .btn-mail{background:transparent; color:inherit; border:1.5px solid currentColor}
+  .contact address{font-style:normal; margin-top:18px; font-size:15px; line-height:1.6; opacity:.9}
+  .contact address strong{opacity:1}
+
+  footer{margin-top:28px; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); line-height:1.6}
+  footer p{margin:0 0 6px}
+
+  @media print{
+    nav.toc{display:none}
+    .contact{background:#fff; color:#000; border:1px solid #000}
+    .btn{border:1px solid #000; color:#000; background:#fff}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">SBGGEKRI<span>20</span> COOP</div>
+    <div class="topbar-meta">West Haverstraw, NY &nbsp;·&nbsp; Mon–Sat 9am–6pm ET</div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Privacy Policy</div>
+    <h1>Your information.<br>Handled with respect.</h1>
+    <p class="lede">This page explains, in plain language, what SBGGEKRI20 COOP collects when you buy from our shop or take part in our Sòl community savings, why we need it, and what we will never do with it.</p>
+    <p class="values">Jistis. Transparans. Respè. Disiplin. — Justice. Transparency. Respect. Discipline.</p>
+    <div class="updated">
+      <span><strong>Last updated:</strong> December 4, 2026</span>
+      <span><strong>Applies to:</strong> Our shop, WhatsApp orders, Facebook &amp; Instagram shop, and Sòl</span>
+    </div>
+  </header>
+
+  <div class="short" aria-label="Summary">
+    <h2>In short — the whole policy in 3 lines</h2>
+    <ul>
+      <li><b>1</b><span>We collect <strong>only what we need</strong> to take your order, deliver it, and keep your Sòl record straight.</span></li>
+      <li><b>2</b><span>We <strong>never sell</strong> your personal information. Ever.</span></li>
+      <li><b>3</b><span>You can ask us anytime to <strong>see, fix, or delete</strong> your information — message us on WhatsApp and we will do it.</span></li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#collect">What we collect</a></li>
+      <li><a href="#use">How we use it</a></li>
+      <li><a href="#sol">Sòl member records</a></li>
+      <li><a href="#never">What we never do</a></li>
+      <li><a href="#share">Who we share it with</a></li>
+      <li><a href="#keep">How long we keep it</a></li>
+      <li><a href="#rights">Your choices &amp; rights</a></li>
+      <li><a href="#cookies">Website &amp; cookies</a></li>
+      <li><a href="#kids">Children</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <section id="who">
+    <div class="num">01</div>
+    <h2 class="sec">Who we are</h2>
+    <p><strong>SBGGEKRI20 COOP</strong> is a community cooperative based in West Haverstraw, New York. We sell fragrance oils and related products, and we run a community savings system called <strong>Sòl</strong> (SOL 60 and SOL 200) for our members.</p>
+    <p>When this policy says “we,” “us,” or “the COOP,” it means SBGGEKRI20 COOP. When it says “you,” it means a customer, a Sòl member, or anyone who contacts us.</p>
+  </section>
+
+  <section id="collect">
+    <div class="num">02</div>
+    <h2 class="sec">What we collect</h2>
+    <p>We only collect information you give us, or that is created when you order or pay. We do not buy lists of people, and we do not collect information about you from strangers.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Information</th><th>Where it comes from</th><th>Why we need it</th></tr></thead>
+        <tbody>
+          <tr><td>Name &amp; phone number</td><td>You, on WhatsApp, Facebook, Instagram, or in person</td><td>To take your order, send your receipt, and reach you about it</td></tr>
+          <tr><td>Email address</td><td>You, at checkout or when you contact us</td><td>Order confirmations, receipts, and customer support</td></tr>
+          <tr><td>Delivery address</td><td>You, when your order needs shipping</td><td>To mail or deliver your products</td></tr>
+          <tr><td>Order details</td><td>Your order with us</td><td>What you bought, quantity, price, tax and shipping</td></tr>
+          <tr><td>Payment record</td><td>Cash, Zelle, or bank transfer</td><td>To confirm you paid and to issue your receipt. We keep the record of the payment — we do not keep your bank login or full bank account details</td></tr>
+          <tr><td>Sòl record</td><td>Your membership in SOL 60 or SOL 200</td><td>Your spot(s), contributions, payment dates, receipts, and cycle status — see Section 4</td></tr>
+          <tr><td>Messages</td><td>WhatsApp, Messenger, Instagram, email</td><td>Your questions, orders, and support requests, so we can answer and keep the history straight</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you only browse our shop or this website and never contact us or buy, we do not collect your name, phone, or address.</p>
+  </section>
+
+  <section id="use">
+    <div class="num">03</div>
+    <h2 class="sec">How we use it</h2>
+    <ul class="plain">
+      <li><strong>To run your order</strong> — confirm it, pack it, deliver or ship it, and send your receipt.</li>
+      <li><strong>To run the Sòl fairly</strong> — track contributions by cycle, send payment reminders, issue receipts, and prepare member reports.</li>
+      <li><strong>To answer you</strong> — customer support by WhatsApp, email, Facebook, or Instagram.</li>
+      <li><strong>To keep our books honest</strong> — sales and payment records for accounting and taxes.</li>
+      <li><strong>To improve the shop</strong> — understanding which products people ask for, in general numbers, not by spying on one person.</li>
+    </ul>
+    <p>We use your information for these purposes only. If we ever need it for something new, we will tell you first.</p>
+  </section>
+
+  <section id="sol">
+    <div class="num">04</div>
+    <h2 class="sec">Sòl member records — extra care</h2>
+    <p>Sòl is built on trust, so Sòl records get extra care:</p>
+    <ul class="plain">
+      <li>Your Sòl record shows your name, your spot(s), amounts paid, dates, and receipt status for each cycle.</li>
+      <li>Every payment gets a receipt: date, amount, who paid, who received it, and status.</li>
+      <li>We <strong>do not publish</strong> a member’s private payment history, amounts, or lateness to the public or on social media.</li>
+      <li>Reminders are sent to members as a group reminder. Your individual record is between you and the COOP.</li>
+      <li>Sòl money and shop money are kept in <strong>separate records</strong>. Your Sòl information is not used to sell you products.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Need your own Sòl record?</strong> Message us on WhatsApp at <a href="https://wa.me/13473167242">+1 347-316-7242</a> and we will send you your receipts and cycle status.</p>
+    </div>
+  </section>
+
+  <section id="never">
+    <div class="num">05</div>
+    <h2 class="sec">What we never do</h2>
+    <div class="never">
+      <ul>
+        <li>We never <strong>sell</strong> your personal information.</li>
+        <li>We never <strong>rent or trade</strong> customer or member lists.</li>
+        <li>We never post a customer’s or member’s private information publicly.</li>
+        <li>We never ask for your bank password, Zelle password, or full card number by message.</li>
+        <li>We never use your information to promise or guarantee financial returns — Sòl is community savings, run on clear rules, not a guarantee.</li>
+      </ul>
+    </div>
+    <p>If anyone contacts you claiming to be SBGGEKRI20 COOP and asks for a password or a code, do not send it. Contact us directly on our real WhatsApp number below.</p>
+  </section>
+
+  <section id="share">
+    <div class="num">06</div>
+    <h2 class="sec">Who we share it with</h2>
+    <p>We share only the piece of information a service needs to do its job — and only for your order or your request:</p>
+    <ul class="plain">
+      <li><strong>Meta (Facebook, Instagram, WhatsApp)</strong> — when you message us, order, or buy through our Facebook or Instagram shop, Meta processes that conversation and order under <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">Meta’s Privacy Policy</a>.</li>
+      <li><strong>Payment services</strong> — Zelle and your bank process payments you send us. We see the confirmation, not your bank login.</li>
+      <li><strong>Delivery &amp; shipping carriers</strong> — your name and address, only when your order must be delivered or mailed.</li>
+      <li><strong>The law</strong> — if a valid legal order requires it, or to prevent fraud and protect our members.</li>
+    </ul>
+    <p>That is the full list. No advertisers buy access to our customers or members.</p>
+  </section>
+
+  <section id="keep">
+    <div class="num">07</div>
+    <h2 class="sec">How long we keep it &amp; how we protect it</h2>
+    <ul class="plain">
+      <li><strong>Orders &amp; receipts:</strong> kept as long as needed for accounting, taxes, and to answer questions about a past order.</li>
+      <li><strong>Sòl records:</strong> kept for the life of your membership and after, as the cycle record — because a savings record must stay provable for every member in the cycle.</li>
+      <li><strong>Messages:</strong> kept while they are useful for support and order history.</li>
+    </ul>
+    <p>We protect records by keeping access limited to the people running the COOP, using accounts with passwords, and keeping member lists off public pages. No system is perfect — if we ever learn of a problem that affects your information, we will tell affected people directly.</p>
+    <p>You can ask us to delete information we no longer need to keep by law or for an open cycle — see your rights below.</p>
+  </section>
+
+  <section id="rights">
+    <div class="num">08</div>
+    <h2 class="sec">Your choices &amp; rights</h2>
+    <p>Your information belongs to you. At any time, you can ask us to:</p>
+    <ul class="plain">
+      <li><strong>See it</strong> — what we hold about you.</li>
+      <li><strong>Fix it</strong> — correct a wrong name, phone, address, or record.</li>
+      <li><strong>Delete it</strong> — remove information we are not required to keep for accounting, taxes, or a Sòl cycle you are part of.</li>
+      <li><strong>Stop messages</strong> — leave a broadcast or stop promotional messages. You will still get messages needed for an open order or an active Sòl cycle.</li>
+    </ul>
+    <p>To use any of these, message us on WhatsApp or email us — both are in the contact box below. We will confirm who you are (so we do not hand your record to someone else) and answer as quickly as we can, normally within a few business days.</p>
+  </section>
+
+  <section id="cookies">
+    <div class="num">09</div>
+    <h2 class="sec">Website &amp; cookies</h2>
+    <p>This policy page itself sets <strong>no tracking cookies</strong> and runs no advertising trackers.</p>
+    <p>Our shop also lives on platforms we do not control — Facebook, Instagram, and WhatsApp. Those platforms may use cookies and similar tools under their own policies when you visit or buy there. You can control cookies in your browser and in your Facebook and Instagram settings.</p>
+  </section>
+
+  <section id="kids">
+    <div class="num">10</div>
+    <h2 class="sec">Children</h2>
+    <p>Our shop and Sòl are for adults. We do not knowingly collect personal information from children under 13. If you believe a child gave us their information, contact us and we will delete it.</p>
+  </section>
+
+  <section id="changes">
+    <div class="num">11</div>
+    <h2 class="sec">Changes to this policy</h2>
+    <p>If we change this policy, we will update this page and change the “Last updated” date at the top. For a big change — a new use of your information — we will also announce it on our shop channels before it takes effect. The version on this page is always the current one, and this is the page linked as our Privacy URL in our shop settings.</p>
+    <p><em>Need this explained in Haitian Creole, French, or Spanish? Message us on WhatsApp and we will walk through it with you in your language.</em></p>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Questions about your privacy?</h2>
+      <p>One message is enough. Ask us to see, fix, or delete your information, or ask anything about this policy.</p>
+      <div class="contact-grid">
+        <a class="btn btn-wa" href="https://wa.me/13473167242?text=Bonjou%20SBGGEKRI20%20COOP%20—%20I%20have%20a%20privacy%20question">WhatsApp: +1 347-316-7242</a>
+        <a class="btn btn-mail" href="mailto:sbggekri20@gmail.com?subject=Privacy%20question%20—%20SBGGEKRI20%20COOP">Email: sbggekri20@gmail.com</a>
+      </div>
+      <address>
+        <strong>SBGGEKRI20 COOP</strong><br>
+        32 Benson St, West Haverstraw, NY 10993<br>
+        Open Monday–Saturday, 9:00 AM–6:00 PM ET · Sunday closed
+      </address>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>SBGGEKRI20 COOP</strong> — Community savings and shop, West Haverstraw, NY.</p>
+    <p>Orders by WhatsApp. Every payment receives a receipt. This policy was last updated December 4, 2026.</p>
+  </footer>
+
+</div>
+</body>
+</html>
